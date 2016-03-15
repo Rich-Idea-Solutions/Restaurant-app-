@@ -15,13 +15,12 @@ namespace Restaurant.Server.Controllers
     [RoutePrefix("api/Food")]
     public class FoodsController : BaseApiContoller
     {
-        [Route("GetFoods")]
-        public IEnumerable<Food> GetFoods()
-        {
-            var foods = Context.Foods;
-            return foods;
-        }
-        [Route("AddFood")]
+        /// <summary>
+        /// Adding a new food
+        /// </summary>
+        /// <param name="food"></param>
+        /// <returns></returns>
+        [Route("Add")]
         public IHttpActionResult AddFood(Food food)
         {
             try
@@ -40,7 +39,12 @@ namespace Restaurant.Server.Controllers
             return InternalServerError();
         }
 
-        [Route("DeleteFood")]
+        /// <summary>
+        /// Deleting existed food
+        /// </summary>
+        /// <param name="food"></param>
+        /// <returns></returns>
+        [Route("Delete")]
         public IHttpActionResult DeleteFood(Food food)
         {
             try
@@ -60,18 +64,19 @@ namespace Restaurant.Server.Controllers
             return InternalServerError();
         }
 
-        [Route("UpdateFood")]
+        /// <summary>
+        /// Update existed food
+        /// </summary>
+        /// <param name="food"></param>
+        /// <returns></returns>
+        [Route("Update")]
         public IHttpActionResult UpdateFood(Food food)
         {
             try
             {
-                var result = GetFoods().SingleOrDefault(f => f.Id == food.Id);
-                if (result != null)
+                if (food != null)
                 {
-                    result.Name = food.Name;
-                    result.Orders = food.Orders;
-                    result.Price = food.Price;
-                    result.Type = food.Type;
+                    Context.Entry(food).State = System.Data.Entity.EntityState.Modified;
                     Context.SaveChanges();
                     return Ok(new ResultResponce { IsSucceeded = true });
                 }
@@ -84,15 +89,5 @@ namespace Restaurant.Server.Controllers
             return InternalServerError();
         }
     }
-    internal class ResultResponce : IHttpActionResult
-    {
-        public bool IsSucceeded { get; set; }
 
-        public Dictionary<string, Exception> Errors { get; set; }
-
-        public Task<HttpResponseMessage> ExecuteAsync(CancellationToken cancellationToken)
-        {
-            throw new NotImplementedException();
-        }
-    }
 }
