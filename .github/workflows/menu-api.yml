@@ -8,7 +8,7 @@ on:
     branches:
     - develop
     paths:
-    - './src/Server/services/menu.api/**'
+    - './src/backend/services/menu.api/**'
 
 jobs:
   my_job:
@@ -32,4 +32,4 @@ jobs:
           chmod -R +x ci/
           ci/build.sh menu_api
           # ci/qa.sh menu_api
-        working-directory: ./src/Server/
+        working-directory: ./src/backend/
