@@ -9,7 +9,12 @@ export const FoodItemScheme = z.object({
   currency: z.string()
 });
 
-export const FoodItemsScheme = z.array(FoodItemScheme);
+export const FoodItemsScheme = z.object({
+  catalog_items: z.array(FoodItemScheme),
+  total: z.number(),
+  offset: z.number(),
+  limit: z.number()
+});
 
 export const CategoriesScheme = z.array(
   z.object({
